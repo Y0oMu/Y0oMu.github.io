@@ -1,0 +1,692 @@
+/* ==========================================================================
+   Steam Global Header, Background Canvas, Profile Header & 2-Column Layout
+   Exact Desktop Geometry: 976px container (12 + 652 + 12 + 288 + 12)
+   ========================================================================== */
+
+/* --- Global Header (#171d25, clean 68px minimal nav) --- */
+.global_header {
+  width: 100%;
+  height: 68px;
+  background: var(--steam-header-bg);
+  position: relative;
+  z-index: 200;
+  box-shadow: 0 0 7px 0 rgba(0, 0, 0, 0.75);
+}
+
+.global_header_inner {
+  width: var(--container-width);
+  max-width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 12px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.header_logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 44px;
+  flex-shrink: 0;
+  color: #dcdedf;
+}
+
+.header_logo:hover {
+  color: #ffffff;
+}
+
+.header_logo_mark {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.header_logo_text {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #dcdedf;
+  line-height: 1;
+}
+
+.header_logo_sup {
+  font-size: 9px;
+  vertical-align: super;
+  letter-spacing: 0;
+  opacity: 0.75;
+  margin-left: 1px;
+}
+
+.supernav_container {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.supernav_item {
+  position: relative;
+  font-size: 16px;
+  font-weight: 500;
+  color: #dcdedf;
+  padding: 6px 2px;
+  letter-spacing: 0.02em;
+  transition: color 0.15s ease;
+}
+
+.supernav_item:hover {
+  color: #ffffff;
+}
+
+.supernav_item.active {
+  color: var(--steam-nav-active);
+}
+
+.supernav_item.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--steam-nav-active);
+  border-radius: 1px;
+}
+
+.global_actions {
+  position: absolute;
+  top: 6px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: #b8b6b4;
+}
+
+.header_install_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--steam-install-green);
+  color: #e5e4dc;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 1px;
+  border: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.header_install_btn:hover {
+  background-color: var(--steam-install-green-hover);
+  color: #ffffff;
+}
+
+.header_action_link {
+  color: #b8b6b4;
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.header_action_link:hover {
+  color: #ffffff;
+}
+
+.header_action_sep {
+  color: #545b63;
+}
+
+/* --- Full-Bleed Steam Profile Background --- */
+.profile_page_shell {
+  width: 100%;
+  min-height: calc(100vh - 104px);
+  background-color: #000000;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: auto;
+  position: relative;
+  padding-bottom: 64px;
+}
+
+/* --- Profile Header Background & Texture --- */
+.profile_header_bg {
+  width: 100%;
+  min-height: 224px;
+  position: relative;
+}
+
+.profile_header_bg_texture {
+  width: var(--container-width);
+  max-width: 100%;
+  min-height: 224px;
+  margin: 0 auto;
+  position: relative;
+  background-color: var(--gradient-background);
+  background-image:
+    radial-gradient(farthest-side at bottom right, var(--gradient-right), transparent 500px),
+    radial-gradient(farthest-corner at bottom left, var(--gradient-left), transparent 600px);
+}
+
+.profile_header {
+  width: 100%;
+  min-height: 202px;
+  padding: 24px 12px 14px 26px;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* Avatar + Animated Frame (164x164 avatar + 200x200 frame overhanging 18px) */
+.profile_avatar_wrap {
+  position: relative;
+  width: 164px;
+  height: 164px;
+  flex-shrink: 0;
+  margin-top: 12px;
+  margin-right: 38px;
+}
+
+.profile_avatar_inner {
+  width: 164px;
+  height: 164px;
+  position: relative;
+  background: #1b222e;
+  border: 2px solid #57cbde;
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.55), 0 0 10px rgba(87, 203, 222, 0.25);
+}
+
+.profile_avatar_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profile_avatar_frame {
+  position: absolute;
+  top: -18px;
+  left: -18px;
+  width: 200px;
+  height: 200px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.profile_avatar_frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Center Persona Name, Location & Bio */
+.profile_header_centered_persona {
+  flex: 1;
+  min-width: 0;
+  max-width: 446px;
+  padding-top: 10px;
+  padding-right: 16px;
+}
+
+.persona_name_row {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.persona_name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 40px;
+  color: var(--text-white);
+  letter-spacing: 0.01em;
+}
+
+.name_history_btn {
+  background: none;
+  border: none;
+  padding: 4px;
+  color: #b5bcc4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.name_history_btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.name_history_dropdown {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  min-width: 260px;
+  background: rgba(15, 20, 38, 0.97);
+  border: 1px solid var(--btn-outline);
+  border-radius: 3px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  z-index: 60;
+  backdrop-filter: blur(14px);
+}
+
+.name_history_dropdown[hidden] {
+  display: none;
+}
+
+.header_real_name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-body);
+  margin-top: 2px;
+  margin-bottom: 24px;
+}
+
+.header_real_name img {
+  width: 16px;
+  height: 11px;
+  object-fit: cover;
+  border-radius: 1px;
+}
+
+.profile_summary {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-body);
+  min-height: 48px;
+  word-break: break-word;
+}
+
+/* Right Header: Level + Featured Badge (288px exact alignment with rightcol) */
+.profile_header_badgeinfo {
+  width: var(--right-col-width);
+  flex-shrink: 0;
+  margin-left: auto;
+  padding-top: 16px;
+}
+
+.persona_level_row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.persona_level_link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-white);
+}
+
+.persona_level_link:hover .friendPlayerLevel {
+  box-shadow: 0 0 12px rgba(217, 91, 67, 0.55);
+  transform: scale(1.04);
+}
+
+.friendPlayerLevel {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--steam-level-20-ring);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 400;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.25);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.persona_level_label {
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--text-bright);
+  letter-spacing: 0.02em;
+}
+
+.profile_header_badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 70px;
+  padding: 8px;
+  background-color: var(--surface-card);
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.profile_header_badge:hover {
+  background-color: rgba(20, 33, 68, 0.65);
+  border-color: rgba(102, 192, 244, 0.35);
+}
+
+.profile_header_badge_icon {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.profile_header_badge_meta {
+  min-width: 0;
+}
+
+.profile_header_badge_title {
+  font-size: 13px;
+  color: var(--text-bright);
+  line-height: 1.35;
+}
+
+.profile_header_badge_xp {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+/* --- Main Profile Content Container (976px exact) --- */
+.profile_content {
+  width: var(--container-width);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 16px 12px 32px 12px;
+  min-height: 680px;
+  background-color: var(--gradient-background);
+  background-image:
+    radial-gradient(farthest-side at top right, var(--gradient-right), transparent 500px),
+    radial-gradient(farthest-corner at top left, var(--gradient-left), transparent 600px),
+    radial-gradient(farthest-corner at bottom right, var(--gradient-background-right), transparent 500px),
+    radial-gradient(farthest-corner at bottom left, var(--gradient-background-left), transparent 600px);
+}
+
+.profile_columns {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.profile_leftcol {
+  width: var(--left-col-width);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile_rightcol {
+  width: var(--right-col-width);
+  flex-shrink: 0;
+  background-color: var(--surface-card);
+  border-radius: 3px;
+  padding: 10px;
+}
+
+/* --- Mini Profile Header for Sub-Pages (authentic Steam Community sub-view bar) --- */
+.subpage_mini_header {
+  width: var(--container-width);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 18px 20px;
+  background-color: var(--gradient-background);
+  background-image:
+    radial-gradient(farthest-side at bottom right, var(--gradient-right), transparent 500px),
+    radial-gradient(farthest-corner at bottom left, var(--gradient-left), transparent 600px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.subpage_mini_left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.subpage_mini_avatar_wrap {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.subpage_mini_avatar {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border: 1px solid rgba(102, 192, 244, 0.45);
+}
+
+.subpage_mini_frame {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 68px;
+  height: 68px;
+  pointer-events: none;
+}
+
+.subpage_breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.35;
+  color: var(--text-white);
+}
+
+.subpage_breadcrumb a {
+  color: var(--text-bright);
+}
+
+.subpage_breadcrumb a:hover {
+  color: var(--steam-blue);
+}
+
+.subpage_breadcrumb_sep {
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.subpage_back_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--btn-background);
+  border: 1px solid var(--btn-outline);
+  color: var(--text-bright);
+  padding: 7px 14px;
+  border-radius: 3px;
+  font-size: 12px;
+  flex-shrink: 0;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.subpage_back_btn:hover {
+  background: var(--btn-background-hover);
+  border-color: var(--steam-blue);
+  color: #ffffff;
+}
+
+/* --- Steam Global Footer (#171a21) --- */
+.steam_footer {
+  width: 100%;
+  background: var(--steam-footer-bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 36px 0 48px;
+  color: #8f98a0;
+  font-size: 12px;
+}
+
+.steam_footer_inner {
+  width: var(--container-width);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.footer_brand_col {
+  max-width: 310px;
+}
+
+.footer_logos {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.footer_valve_badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #8f98a0;
+  color: #171a21;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  padding: 4px 8px;
+  line-height: 1;
+}
+
+.footer_copyright {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #778088;
+  margin: 0 0 16px;
+}
+
+.footer_social_row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer_social_link {
+  color: #8f98a0;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.footer_social_link:hover {
+  color: var(--steam-blue);
+}
+
+.footer_nav_cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(90px, 1fr));
+  gap: 28px;
+}
+
+.footer_nav_col h4 {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #c6d4df;
+  text-transform: uppercase;
+}
+
+.footer_nav_col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.footer_nav_col a {
+  color: #8f98a0;
+  font-size: 12px;
+}
+
+.footer_nav_col a:hover {
+  color: #ffffff;
+}
+
+/* --- Responsive Fallback (< 1000px) --- */
+@media (max-width: 1000px) {
+  .profile_header {
+    flex-wrap: wrap;
+    padding: 20px 16px;
+    gap: 16px;
+  }
+
+  .profile_header_badgeinfo {
+    width: 100%;
+    margin-left: 0;
+    padding-top: 4px;
+  }
+
+  .profile_columns {
+    flex-direction: column;
+  }
+
+  .profile_leftcol,
+  .profile_rightcol {
+    width: 100%;
+  }
+
+  .steam_footer_inner {
+    flex-direction: column;
+  }
+
+  .footer_nav_cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .global_header {
+    height: auto;
+    padding: 12px 0;
+  }
+
+  .global_header_inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .global_actions {
+    position: static;
+    margin-top: 4px;
+  }
+
+  .supernav_container {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .profile_avatar_wrap {
+    margin-right: 0;
+  }
+}

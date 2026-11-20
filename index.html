@@ -1,22 +1,59 @@
----
-layout: page
-# Index page
----
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jiayi Ye :: Academic Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/theme.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/subpages.css" />
+  </head>
+  <body class="MidnightTheme">
+    <!-- Steam Global Header -->
+    <header class="global_header" id="global-header"></header>
 
-<p>Hi! 👋 My name is <strong>Jiayi Ye (叶佳一)</strong>.</p>
+    <!-- Full-Bleed Profile Background + Active View -->
+    <div class="profile_page_shell" id="profile-page-shell"></div>
 
-<p>I am a final-year undergraduate student in Cyber Science and Engineering at <a href="https://www.scu.edu.cn/">Sichuan University</a>.</p>
+    <!-- Steam Global Footer -->
+    <footer class="steam_footer" id="steam-footer"></footer>
 
-<p>My research lies at the intersection of <strong>Natural Language Processing (NLP)</strong> and <strong>Human-Computer Interaction (HCI)</strong>, with a particular focus on applying technology to address broad socio-psychological needs. Globalization and social atomization have intensified widespread feelings of <strong>loneliness and social isolation</strong>, giving rise to a significant demand for emotional companionship. In response, my work is dedicated to designing and developing <strong>next-generation conversational agents</strong> to provide emotional support and accessible daily companionship for a broader population.</p>
+    <!-- Floating Steam Dark Tooltip -->
+    <div class="steam_tooltip" id="steam-tooltip" role="tooltip"></div>
 
-<p>In this direction, I am especially interested in <strong>AI-driven virtual live streaming (AI VTuber)</strong> as a scalable intervention. As a highly interactive medium, live streaming holds the potential to deliver companionship at scale. It can serve a large number of users simultaneously through a one-to-many format, reducing individual social pressure while gathering like-minded viewers into an online community with a sense of belonging. I conducted a user study with viewers of AI VTubers to understand how they discover, bond with, and co-create around these virtual streamers. See our paper: <a href="https://arxiv.org/abs/2509.10427"><em>My Favorite Streamer is an LLM (CHI2026 Honourable Mentioned Paper)</em></a>. I am also a maintainer for the <a href="https://github.com/Open-LLM-VTuber/Open-LLM-VTuber">Open-LLM-VTuber</a> project (6k+ ⭐), a popular open-source tool for creating LLM-driven virtual streamers.</p>
+    <!-- Figures Lightbox Modal -->
+    <div class="lightbox_overlay" id="lightbox-overlay" hidden>
+      <div class="lightbox_modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+        <div class="lightbox_img_wrap">
+          <img id="lightbox-img" alt="" />
+        </div>
+        <div class="lightbox_footer">
+          <div>
+            <div id="lightbox-title" style="font-size: 16px; color: #ffffff; margin-bottom: 4px;"></div>
+            <div id="lightbox-caption" style="font-size: 12px; color: #9b9b9b; line-height: 1.5;"></div>
+          </div>
+          <button type="button" class="steam_btn" id="lightbox-close">Close ESC</button>
+        </div>
+      </div>
+    </div>
 
-<p>Previously, I was a research intern at the <a href="https://minelab.nd.edu/">Machine Intelligence and kNowledge Engineering (MINE) Lab</a> at the University of Notre Dame, advised by <a href="https://scholar.google.com/citations?user=BhRJe4wAAAAJ&amp;hl=en">Prof. Xiangliang Zhang</a> and collaborating with <a href="https://scholar.google.com/citations?user=HvzvvqQAAAAJ&amp;hl=en">Yue Huang</a>. I worked on trustworthy AI and contributed to projects such as <a href="https://arxiv.org/abs/2410.02736"><em>Justice or Prejudice?</em></a>, <a href="https://trustgen.github.io/">TrustEval</a>, and <a href="https://trustgen.github.io/">TrustGen</a>.</p>
+    <!-- Steam Notification Toast -->
+    <div class="achievement_toast" id="achievement-toast" role="status" aria-live="polite">
+      <div class="achievement_toast_icon"></div>
+      <div>
+        <div class="achievement_toast_eyebrow">Copied</div>
+        <div class="achievement_toast_title"></div>
+        <div class="achievement_toast_sub"></div>
+      </div>
+    </div>
 
-<ul>
-  <li><a href="/assets/CV_Jiayi_Ye.pdf" target="_blank" rel="noopener">Download my CV (PDF)</a></li>
-  <li><a href="https://scholar.google.com/citations?user=xg1OPT8AAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Google Scholar</a></li>
-  <li><a href="https://github.com/Y0oMu" target="_blank" rel="noopener">GitHub</a></li>
-</ul>
-
-<p>Fun fact: I'm also an AI VTuber fan myself! My favorite is <a href="https://www.twitch.tv/vedal987">Neuro-sama</a> — and yes, my avatar is her. 💜</p>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "scholarUserId": "xg1OPT8AAAAJ",
+  "source": "Google Scholar",
+  "updatedAt": "2026-11-20",
+  "citationsAll": 869,
+  "citationsSince2021": 868,
+  "hIndex": 8,
+  "i10Index": 8,
+  "citationsPerYear": [
+    { "year": "2024", "count": 9 },
+    { "year": "2025", "count": 284 },
+    { "year": "2026", "count": 571 }
+  ],
+  "papers": {
+    "iclr25-calm": 658,
+    "chi26-vtuber": 14,
+    "iclr26-trustgen": 79,
+    "acl26-guardian": 4,
+    "arxiv26-narra": 0,
+    "neurips25-distraction": 35,
+    "kdd26-autodavis": 29,
+    "emnlp25-finelogic": 25,
+    "naacl25-trusteval": 14,
+    "cvpr25-upme": 11
+  }
+}

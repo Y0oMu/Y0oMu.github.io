@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Steam MidnightTheme Exact Tokens & Base Typography
+   Extracted directly from Steam Community profilev2.css (.MidnightTheme)
+   ========================================================================== */
+
+:root {
+  /* Exact Steam MidnightTheme CSS Custom Properties */
+  --gradient-right: rgba(51, 54, 253, 0.233);
+  --gradient-left: rgba(12, 85, 241, 0.37);
+  --gradient-background: rgba(10, 14, 32, 0.93);
+  --gradient-background-right: rgba(51, 54, 253, 0);
+  --gradient-background-left: rgba(12, 85, 241, 0.13);
+  --color-showcase-header: rgba(34, 32, 61, 0.93);
+  --gradient-showcase-header-left: rgba(20, 33, 68, 0.93);
+  --btn-background: rgb(38, 36, 68);
+  --btn-background-hover: rgb(48, 46, 78);
+  --btn-outline: rgb(88, 86, 108);
+
+  /* Global Chrome & Accents */
+  --steam-header-bg: #171d25;
+  --steam-footer-bg: #171a21;
+  --steam-blue: #66c0f4;
+  --steam-online: #57cbde;
+  --steam-nav-active: #1a9fff;
+  --steam-install-green: #5c7e10;
+  --steam-install-green-hover: #6e9813;
+  --steam-rare-gold: #e6b84c;
+  --steam-level-20-ring: #d95b43;
+
+  /* Text Hierarchy */
+  --text-white: #ffffff;
+  --text-bright: #ebebeb;
+  --text-body: #c4c4c4;
+  --text-muted: #9b9b9b;
+  --text-dim: #8f98a0;
+
+  /* Card & Surface Layers */
+  --surface-card: rgba(0, 0, 0, 0.3);
+  --surface-card-deep: rgba(0, 0, 0, 0.42);
+  --surface-hover: rgba(102, 192, 244, 0.1);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+
+  /* Typography */
+  --font-display: "Inter", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", Arial, Helvetica, sans-serif;
+  --font-body: "Inter", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", Arial, Helvetica, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  /* Steam Exact Dimensions */
+  --container-width: 976px;
+  --left-col-width: 652px;
+  --right-col-width: 288px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: #000000;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #000000;
+  color: var(--text-dim);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--text-bright);
+  text-decoration: none;
+  transition: color 0.14s ease;
+}
+
+a:hover {
+  color: var(--text-white);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d1118;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #283244;
+  border-radius: 5px;
+  border: 2px solid #0d1118;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4a66;
+}
