@@ -1,59 +1,245 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="top">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jiayi Ye :: Academic Profile</title>
+    <title>Jiayi Ye — Westlake University</title>
+    <meta
+      name="description"
+      content="Jiayi Ye is a Ph.D. student in Artificial Intelligence at Westlake University advised by Prof. Zhenzhong Lan."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff' stroke='%23eaeaea'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-size='26' font-weight='700' fill='%23d4735e'%3EJY%3C/text%3E%3C/svg%3E"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/theme.css" />
-    <link rel="stylesheet" href="./css/layout.css" />
-    <link rel="stylesheet" href="./css/components.css" />
-    <link rel="stylesheet" href="./css/subpages.css" />
+    <link rel="stylesheet" href="./css/style.css?v=5" />
   </head>
-  <body class="MidnightTheme">
-    <!-- Steam Global Header -->
-    <header class="global_header" id="global-header"></header>
+  <body>
+    <!-- Fixed Shrinking Header -->
+    <header class="site-header" id="site-header">
+      <div class="container">
+        <div class="header-bar">
+          <h1 class="site-brand">
+            <a href="#top">Jiayi Ye</a>
+          </h1>
+          <nav aria-label="Primary">
+            <ul class="header-nav">
+              <li><a href="#publications">Publications</a></li>
+              <li><a href="#experience">Experience</a></li>
+              <li>
+                <a
+                  href="https://scholar.google.com/citations?user=xg1OPT8AAAAJ&hl=en"
+                  target="_blank"
+                  rel="noopener"
+                  >Scholar</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Y0oMu"
+                  target="_blank"
+                  rel="noopener"
+                  >GitHub</a
+                >
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <hr class="header-rule" />
+      </div>
+    </header>
 
-    <!-- Full-Bleed Profile Background + Active View -->
-    <div class="profile_page_shell" id="profile-page-shell"></div>
+    <main class="container">
+      <!-- Hero Row: Bio Prose (Left) + Circular Portrait (Right) -->
+      <section class="two-col-grid hero-grid" aria-label="Biography">
+        <div class="bio-prose">
+          <p>
+            I am <strong>Jiayi Ye</strong>, a Ph.D. student in Artificial
+            Intelligence at
+            <a href="https://en.westlake.edu.cn/" target="_blank" rel="noopener"
+              >Westlake University</a
+            >, advised by
+            <a href="https://dll-wu.github.io/" target="_blank" rel="noopener"
+              >Prof. Zhenzhong Lan</a
+            >. My research interests lie in
+            <strong>empirical studies of Large Language Models (LLMs)</strong>—such
+            as analyzing biases and reasoning behaviors—as well as
+            <strong>role-playing</strong>, <strong>persona modeling</strong>, and
+            <strong>human–AI conversational interaction</strong>.
+          </p>
 
-    <!-- Steam Global Footer -->
-    <footer class="steam_footer" id="steam-footer"></footer>
+          <p>
+            Prior to my Ph.D., I earned my bachelor's degree in Cyber Science
+            and Engineering from
+            <a href="https://en.scu.edu.cn/" target="_blank" rel="noopener"
+              >Sichuan University</a
+            >. During my undergraduate studies, I was fortunate to work as a
+            Visiting Scholar at
+            <a href="https://www.isct.ac.jp/en" target="_blank" rel="noopener"
+              >Institute of Science Tokyo</a
+            >
+            &amp; Alaya Lab advised by
+            <a href="https://erwinwu.com/" target="_blank" rel="noopener"
+              >Prof. Erwin Wu</a
+            >, and as a Research Intern at the
+            <a href="https://www.nd.edu/" target="_blank" rel="noopener"
+              >University of Notre Dame</a
+            >
+            advised by
+            <a
+              href="https://sites.nd.edu/xiangliang-zhang/"
+              target="_blank"
+              rel="noopener"
+              >Prof. Xiangliang Zhang</a
+            >.
+          </p>
 
-    <!-- Floating Steam Dark Tooltip -->
-    <div class="steam_tooltip" id="steam-tooltip" role="tooltip"></div>
+          <div class="social-bar">
+            <a
+              class="social-item"
+              href="https://scholar.google.com/citations?user=xg1OPT8AAAAJ&hl=en"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"
+                />
+              </svg>
+              <span>Google Scholar</span>
+            </a>
+            <span class="social-sep">|</span>
 
-    <!-- Figures Lightbox Modal -->
-    <div class="lightbox_overlay" id="lightbox-overlay" hidden>
-      <div class="lightbox_modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
-        <div class="lightbox_img_wrap">
+            <a
+              class="social-item"
+              href="https://github.com/Y0oMu"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"
+                />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <span class="social-sep">|</span>
+
+            <a class="social-item" href="mailto:yejiayi@westlake.edu.cn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
+                />
+              </svg>
+              <span>yejiayi@westlake.edu.cn</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="portrait-col">
+          <img
+            class="portrait"
+            id="hero-portrait"
+            src="https://avatars.githubusercontent.com/u/60679722?v=4"
+            alt="Portrait of Jiayi Ye"
+          />
+        </div>
+      </section>
+
+      <!-- Main Asymmetric 8 / 4 Content Split -->
+      <div class="two-col-grid">
+        <!-- Left Main Column -->
+        <div>
+          <section id="publications">
+            <div class="section-head">
+              <h2 class="section-title">Selected Publications</h2>
+              <a
+                class="section-sublink"
+                href="https://scholar.google.com/citations?user=xg1OPT8AAAAJ&hl=en"
+                target="_blank"
+                rel="noopener"
+                >Full list on Google Scholar ↗</a
+              >
+            </div>
+
+            <div class="pub-list" id="pub-list"></div>
+            <div class="pub-footnote">* Equal contribution</div>
+          </section>
+
+          <section class="life-section" id="life" aria-labelledby="life-heading">
+            <div class="section-head">
+              <h2 class="section-title" id="life-heading">Life</h2>
+            </div>
+            <p class="life-prose">
+              Outside of research, I am an avid fan of pan-ACGN culture, with a
+              big love for playing video games and watching VTubers. I also hope
+              to explore more <strong>AI for ACGN</strong> research—if you are
+              interested in this direction, feel free to
+              <a href="mailto:yejiayi@westlake.edu.cn">reach out</a> for
+              potential collaborations!
+            </p>
+          </section>
+        </div>
+
+        <!-- Right Sidebar Column -->
+        <aside>
+          <section class="sidebar-section" aria-labelledby="news-heading">
+            <div class="section-head">
+              <h2 class="section-title" id="news-heading">Latest News</h2>
+            </div>
+            <ul class="news-list" id="news-list"></ul>
+          </section>
+
+          <section
+            class="sidebar-section"
+            id="experience"
+            aria-labelledby="exp-heading"
+          >
+            <div class="section-head">
+              <h2 class="section-title" id="exp-heading">
+                Experience &amp; Education
+              </h2>
+            </div>
+            <div class="sidebar-timeline" id="sidebar-timeline"></div>
+          </section>
+
+          <section class="sidebar-section" aria-labelledby="awards-heading">
+            <div class="section-head">
+              <h2 class="section-title" id="awards-heading">Awards</h2>
+            </div>
+            <ul class="honors-list" id="honors-list"></ul>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="site-footer">
+        <span>© 2026 Jiayi Ye</span>
+        <span>Westlake University · Hangzhou, China</span>
+      </footer>
+    </main>
+
+    <!-- Figure Lightbox Modal -->
+    <div class="lightbox-overlay" id="lightbox-overlay" hidden>
+      <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+        <div class="lightbox-img-box">
           <img id="lightbox-img" alt="" />
         </div>
-        <div class="lightbox_footer">
-          <div>
-            <div id="lightbox-title" style="font-size: 16px; color: #ffffff; margin-bottom: 4px;"></div>
-            <div id="lightbox-caption" style="font-size: 12px; color: #9b9b9b; line-height: 1.5;"></div>
-          </div>
-          <button type="button" class="steam_btn" id="lightbox-close">Close ESC</button>
+        <div class="lightbox-bar">
+          <div class="lightbox-caption" id="lightbox-caption"></div>
+          <button type="button" class="lightbox-close-btn" id="lightbox-close">
+            Close (ESC)
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- Steam Notification Toast -->
-    <div class="achievement_toast" id="achievement-toast" role="status" aria-live="polite">
-      <div class="achievement_toast_icon"></div>
-      <div>
-        <div class="achievement_toast_eyebrow">Copied</div>
-        <div class="achievement_toast_title"></div>
-        <div class="achievement_toast_sub"></div>
-      </div>
-    </div>
-
-    <script type="module" src="./js/app.js"></script>
+    <script type="module" src="./js/app.js?v=4"></script>
   </body>
 </html>

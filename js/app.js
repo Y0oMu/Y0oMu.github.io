@@ -1,305 +1,159 @@
-import { PROFILE_DATA, applyLiveMetrics } from "../data/profile.js";
-import { escapeHtml, ICONS, copyToClipboard } from "./utils.js";
-import { renderProfileView } from "./views/profileView.js";
-import {
-  renderItemDetailView,
-  renderGamesView,
-  renderBadgesView,
-  renderScreenshotsView,
-  renderWishlistView,
-  renderAboutView,
-} from "./views/subpagesView.js";
+import { SITE_DATA } from "../data/profile.js?v=4";
 
-const state = {
-  statusExpanded: false,
-  gamesSearch: "",
-};
-
-function parseRoute() {
-  const raw = window.location.hash.replace(/^#/, "") || "/";
-  const [pathPart, queryPart = ""] = raw.split("?");
-  const segments = pathPart.split("/").filter(Boolean);
-  const query = new URLSearchParams(queryPart);
-  return { path: pathPart, segments, query };
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
-function renderGlobalHeader(route) {
-  const seg = route.segments[0] || "";
-  const isProfile = seg === "" || ["screenshots", "wishlist"].includes(seg);
-  const isPapers = seg === "games" || seg === "item";
-  const isBadges = seg === "badges";
-  const isAbout = seg === "about";
+function renderPublications() {
+  const el = document.getElementById("pub-list");
+  if (!el) return;
 
-  return `
-    <div class="global_header_inner">
-      <nav class="supernav_container" aria-label="Main Navigation">
-        <a href="#/" class="supernav_item ${isProfile ? "active" : ""}">
-          PROFILE
-        </a>
-        <a href="#/games" class="supernav_item ${isPapers ? "active" : ""}">
-          PUBLICATIONS
-        </a>
-        <a href="#/badges" class="supernav_item ${isBadges ? "active" : ""}">
-          HONORS
-        </a>
-        <a href="#/about" class="supernav_item ${isAbout ? "active" : ""}">
-          ABOUT
-        </a>
-      </nav>
-    </div>
-  `;
+  el.innerHTML = SITE_DATA.publications
+    .map((p) => {
+      const awardHtml = p.award
+        ? `<span class="award-badge">🏅 ${escapeHtml(p.award)}</span>`
+        : "";
+      const linksHtml = (p.links || [])
+        .map(
+          (l) =>
+            `<a class="pub-link" href="${escapeHtml(
+              l.url
+            )}" target="_blank" rel="noopener">${escapeHtml(l.label)}</a>`
+        )
+        .join("");
+
+      return `
+        <article class="pub-row">
+          <button
+            type="button"
+            class="pub-thumb"
+            data-lightbox-src="${escapeHtml(p.thumbnail)}"
+            data-lightbox-title="${escapeHtml(p.title)}"
+            aria-label="Preview figure for ${escapeHtml(p.title)}"
+          >
+            <img src="${escapeHtml(p.thumbnail)}" alt="${escapeHtml(p.title)}" loading="lazy" />
+          </button>
+
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-badge">${escapeHtml(p.venue)}</span>
+              ${awardHtml}
+            </div>
+            <h3 class="pub-title">
+              <a href="${escapeHtml(p.mainUrl)}" target="_blank" rel="noopener">${escapeHtml(
+                p.title
+              )}</a>
+            </h3>
+            <p class="pub-authors">${p.authors}</p>
+            <div class="pub-links">${linksHtml}</div>
+          </div>
+        </article>`;
+    })
+    .join("");
 }
 
-function renderFooter() {
-  return `
-    <div class="steam_footer_inner">
-      <div class="footer_brand_col">
-        <div class="footer_logos">
-          <span style="font-size:15px; font-weight:600; letter-spacing:0.12em; color:#c6d4df;">JIAYI YE</span>
-          <span class="footer_valve_badge">WESTLAKE</span>
-        </div>
-        <p class="footer_copyright">
-          © 2026 Jiayi Ye · Westlake University · Large Language Models, Human-AI Interaction &amp; Social Computing.
-        </p>
-        <div class="footer_social_row">
-          <a href="${escapeHtml(PROFILE_DATA.identity.scholarUrl)}" target="_blank" rel="noopener" class="footer_social_link">Google Scholar ↗</a>
-          <a href="#/games" class="footer_social_link">Papers</a>
-          <a href="#/about" class="footer_social_link">About</a>
-        </div>
-      </div>
-
-      <div class="footer_nav_cols" style="grid-template-columns: repeat(3, minmax(110px, 1fr));">
-        <div class="footer_nav_col">
-          <h4>PROFILE</h4>
-          <ul>
-            <li><a href="#/">Profile Home</a></li>
-            <li><a href="#/games">All 10 Papers</a></li>
-            <li><a href="#/badges">Honors</a></li>
-            <li><a href="#/about">About</a></li>
-          </ul>
-        </div>
-        <div class="footer_nav_col">
-          <h4>FEATURED</h4>
-          <ul>
-            <li><a href="#/item/chi26-vtuber">AI VTuber (CHI '26)</a></li>
-            <li><a href="#/item/iclr25-calm">CALM (ICLR '25)</a></li>
-            <li><a href="#/item/iclr26-trustgen">TrustGen (ICLR '26)</a></li>
-            <li><a href="#/item/arxiv26-narra">NARRA-Gym (arXiv '26)</a></li>
-          </ul>
-        </div>
-        <div class="footer_nav_col">
-          <h4>RESEARCH</h4>
-          <ul>
-            <li><a href="#/screenshots">Citations (${PROFILE_DATA.identity.metrics.citationsAll})</a></li>
-            <li><a href="#/wishlist">Research Agenda</a></li>
-            <li><a href="${escapeHtml(PROFILE_DATA.identity.scholarUrl)}" target="_blank" rel="noopener">Google Scholar ↗</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function renderApp({ preserveScroll = false } = {}) {
-  const route = parseRoute();
-  const headerEl = document.getElementById("global-header");
-  const shellEl = document.getElementById("profile-page-shell");
-  const footerEl = document.getElementById("steam-footer");
-
-  headerEl.innerHTML = renderGlobalHeader(route);
-  footerEl.innerHTML = renderFooter();
-  shellEl.style.backgroundImage = `url('${PROFILE_DATA.identity.backgroundUrl}')`;
-
-  const [section, param] = route.segments;
-  let html = "";
-
-  switch (section) {
-    case "item":
-      html = renderItemDetailView(PROFILE_DATA, param);
-      break;
-    case "games":
-      html = renderGamesView(PROFILE_DATA, route.query, state);
-      break;
-    case "badges":
-      html = renderBadgesView(PROFILE_DATA);
-      break;
-    case "screenshots":
-      html = renderScreenshotsView(PROFILE_DATA);
-      break;
-    case "wishlist":
-      html = renderWishlistView(PROFILE_DATA);
-      break;
-    case "about":
-      html = renderAboutView(PROFILE_DATA);
-      break;
-    default:
-      html = renderProfileView(PROFILE_DATA, state);
-      break;
+function renderSidebar() {
+  const newsEl = document.getElementById("news-list");
+  if (newsEl) {
+    newsEl.innerHTML = SITE_DATA.news
+      .map(
+        (n) =>
+          `<li><span class="news-date">${escapeHtml(n.date)}</span> - ${n.html}</li>`
+      )
+      .join("");
   }
 
-  shellEl.innerHTML = html;
-  hideTooltip();
+  const tlEl = document.getElementById("sidebar-timeline");
+  if (tlEl) {
+    tlEl.innerHTML = SITE_DATA.timeline
+      .map(
+        (t) => `
+        <div class="tl-item">
+          <div class="tl-top">
+            <span class="tl-org">${escapeHtml(t.org)}</span>
+            <span class="tl-period">${escapeHtml(t.period)}</span>
+          </div>
+          <div class="tl-role">${escapeHtml(t.role)}</div>
+        </div>`
+      )
+      .join("");
+  }
 
-  if (!preserveScroll) {
-    window.scrollTo({ top: 0, behavior: "instant" });
+  const honorsEl = document.getElementById("honors-list");
+  if (honorsEl) {
+    honorsEl.innerHTML = SITE_DATA.honors
+      .map(
+        (h) => `
+        <li>
+          <span class="honor-year">${escapeHtml(h.year)}</span>
+          <span>${escapeHtml(h.title)}</span>
+        </li>`
+      )
+      .join("");
   }
 }
 
-/* ==========================================================================
-   Floating Steam Dark Tooltip Engine
-   ========================================================================== */
-const tooltipEl = document.getElementById("steam-tooltip");
-
-function showTooltip(target, event) {
-  const title = target.getAttribute("data-tip-title");
-  if (!title || !tooltipEl) return;
-  const sub = target.getAttribute("data-tip-sub") || "";
-  const desc = target.getAttribute("data-tip-desc") || "";
-  const img = target.getAttribute("data-tip-img") || "";
-
-  tooltipEl.innerHTML = `
-    <div class="steam_tooltip_head">
-      ${img ? `<img class="steam_tooltip_img" src="${escapeHtml(img)}" alt="" />` : ""}
-      <div>
-        <div class="steam_tooltip_title">${escapeHtml(title)}</div>
-        ${sub ? `<div class="steam_tooltip_sub">${escapeHtml(sub)}</div>` : ""}
-      </div>
-    </div>
-    ${desc ? `<div class="steam_tooltip_desc">${escapeHtml(desc)}</div>` : ""}
-  `;
-  tooltipEl.classList.add("visible");
-  positionTooltip(event);
-}
-
-function positionTooltip(event) {
-  if (!tooltipEl || !tooltipEl.classList.contains("visible")) return;
-  const pad = 14;
-  const rect = tooltipEl.getBoundingClientRect();
-  let x = event.clientX + pad;
-  let y = event.clientY + pad;
-
-  if (x + rect.width > window.innerWidth - 10) {
-    x = event.clientX - rect.width - pad;
-  }
-  if (y + rect.height > window.innerHeight - 10) {
-    y = event.clientY - rect.height - pad;
-  }
-
-  tooltipEl.style.left = `${Math.max(8, x)}px`;
-  tooltipEl.style.top = `${Math.max(8, y)}px`;
-}
-
-function hideTooltip() {
-  if (tooltipEl) tooltipEl.classList.remove("visible");
-}
-
-/* ==========================================================================
-   Paper Visual Lightbox
-   ========================================================================== */
-const lightboxEl = document.getElementById("lightbox-overlay");
-
-function openItemLightbox(itemId) {
-  const item = PROFILE_DATA.items.find((i) => i.id === itemId);
-  if (!item || !lightboxEl) return;
-  lightboxEl.querySelector("#lightbox-img").src = item.capsuleUrl;
-  lightboxEl.querySelector("#lightbox-title").textContent = item.title;
-  lightboxEl.querySelector("#lightbox-caption").textContent = `${item.subtitle} — ${item.paperMeta.tldr}`;
-  lightboxEl.hidden = false;
+function openLightbox(src, title) {
+  const overlay = document.getElementById("lightbox-overlay");
+  const img = document.getElementById("lightbox-img");
+  const caption = document.getElementById("lightbox-caption");
+  if (!overlay || !img || !caption) return;
+  img.src = src;
+  img.alt = title;
+  caption.textContent = title;
+  overlay.hidden = false;
 }
 
 function closeLightbox() {
-  if (lightboxEl) lightboxEl.hidden = true;
+  const overlay = document.getElementById("lightbox-overlay");
+  if (overlay) overlay.hidden = true;
 }
 
-/* ==========================================================================
-   Global Event Delegation
-   ========================================================================== */
-document.addEventListener("mouseover", (e) => {
-  const target = e.target.closest("[data-tip-title]");
-  if (target) showTooltip(target, e);
-});
+function init() {
+  renderPublications();
+  renderSidebar();
 
-document.addEventListener("mousemove", (e) => {
-  if (tooltipEl?.classList.contains("visible")) {
-    positionTooltip(e);
-  }
-});
-
-document.addEventListener("mouseout", (e) => {
-  const target = e.target.closest("[data-tip-title]");
-  if (target && !target.contains(e.relatedTarget)) {
-    hideTooltip();
-  }
-});
-
-document.addEventListener("click", (e) => {
-  hideTooltip();
-
-  // Online status expand toggle
-  if (e.target.closest("#btn-toggle-status")) {
-    state.statusExpanded = !state.statusExpanded;
-    const block = document.getElementById("sidebar-status-block");
-    if (block) block.classList.toggle("expanded", state.statusExpanded);
-    return;
+  const header = document.getElementById("site-header");
+  if (header) {
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 32);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
   }
 
-  // Copy button (BibTeX, Install command)
-  const copyBtn = e.target.closest("[data-copy]");
-  if (copyBtn) {
-    const text = copyBtn.getAttribute("data-copy");
-    const title = copyBtn.getAttribute("data-copy-title") || "Copied to Clipboard";
-    const sub = copyBtn.getAttribute("data-copy-sub") || "";
-    copyToClipboard(text, title, sub);
-    return;
+  const portrait = document.getElementById("hero-portrait");
+  if (portrait) {
+    portrait.addEventListener(
+      "error",
+      () => {
+        if (portrait.src !== SITE_DATA.identity.avatarFallbackUrl) {
+          portrait.src = SITE_DATA.identity.avatarFallbackUrl;
+        }
+      },
+      { once: true }
+    );
   }
 
-  // Paper visual lightbox open
-  const shotCard = e.target.closest("[data-lightbox-item]");
-  if (shotCard) {
-    openItemLightbox(shotCard.getAttribute("data-lightbox-item"));
-    return;
-  }
-
-  // Lightbox close
-  if (e.target.closest("#lightbox-close") || e.target === lightboxEl) {
-    closeLightbox();
-  }
-});
-
-// Live search in Publications Library (preserve input focus)
-document.addEventListener("input", (e) => {
-  if (e.target.id === "games-search-input") {
-    state.gamesSearch = e.target.value;
-    const cursorPos = e.target.selectionStart;
-    renderApp({ preserveScroll: true });
-    const nextInput = document.getElementById("games-search-input");
-    if (nextInput) {
-      nextInput.focus();
-      nextInput.setSelectionRange(cursorPos, cursorPos);
+  document.addEventListener("click", (e) => {
+    const thumb = e.target.closest("[data-lightbox-src]");
+    if (thumb) {
+      openLightbox(
+        thumb.getAttribute("data-lightbox-src"),
+        thumb.getAttribute("data-lightbox-title")
+      );
+      return;
     }
-  }
-});
+    if (e.target.closest("#lightbox-close") || e.target.id === "lightbox-overlay") {
+      closeLightbox();
+    }
+  });
 
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeLightbox();
-});
-
-async function hydrateLiveMetrics() {
-  try {
-    const resp = await fetch(`./data/metrics.json?t=${Date.now()}`, { cache: "no-store" });
-    if (!resp.ok) return;
-    const metricsJson = await resp.json();
-    applyLiveMetrics(PROFILE_DATA, metricsJson);
-    renderApp({ preserveScroll: true });
-  } catch {
-    // Fallback cleanly to bundled defaults in PROFILE_DATA
-  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLightbox();
+  });
 }
 
-window.addEventListener("hashchange", () => renderApp());
-window.addEventListener("DOMContentLoaded", () => {
-  const toastIcon = document.querySelector("#achievement-toast .achievement_toast_icon");
-  if (toastIcon) toastIcon.innerHTML = ICONS.trophy;
-  renderApp();
-  hydrateLiveMetrics();
-});
+init();
