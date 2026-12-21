@@ -28,10 +28,59 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Build cache-busted static artifact
+        env:
+          BUILD_SHA: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re, shutil
+
+          ver = os.environ["BUILD_SHA"][:8]
+          src = pathlib.Path(".")
+          out = pathlib.Path("_site")
+          if out.exists():
+              shutil.rmtree(out)
+          out.mkdir()
+
+          for item in [".nojekyll", "index.html", "assets", "css", "data", "js"]:
+              p = src / item
+              if p.is_dir():
+                  shutil.copytree(p, out / item)
+              elif p.is_file():
+                  shutil.copy2(p, out / item)
+
+          # Write version manifest for client-side stale HTML detection
+          (out / "version.json").write_text(
+              json.dumps({"version": ver}) + "\n", encoding="utf-8"
+          )
+
+          # Stamp commit hash onto CSS & JS URLs in index.html
+          html_path = out / "index.html"
+          html = html_path.read_text(encoding="utf-8")
+          html = re.sub(r'(\./css/style\.css)(\?v=[^"\']+)?', rf'\1?v={ver}', html)
+          html = re.sub(r'(\./js/app\.js)(\?v=[^"\']+)?', rf'\1?v={ver}', html)
+          html_path.write_text(html, encoding="utf-8")
+
+          # Stamp commit hash onto profile.js import & BUILD_VERSION in js/app.js
+          app_path = out / "js" / "app.js"
+          app_js = app_path.read_text(encoding="utf-8")
+          app_js = re.sub(r'(\.\./data/profile\.js)(\?v=[^"\']+)?', rf'\1?v={ver}', app_js)
+          app_js = app_js.replace("__BUILD_VERSION__", ver)
+          app_path.write_text(app_js, encoding="utf-8")
+
+          # Stamp commit hash onto paper thumbnail URLs in data/profile.js
+          prof_path = out / "data" / "profile.js"
+          prof_js = prof_path.read_text(encoding="utf-8")
+          prof_js = re.sub(r'(\./assets/papers/[^"\']+\.png)(\?v=[^"\']+)?', rf'\1?v={ver}', prof_js)
+          prof_path.write_text(prof_js, encoding="utf-8")
+
+          print(f"Stamped build version {ver} into _site/")
+          PY
+
       - name: Upload static site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "_site"
 
       - name: Deploy to GitHub Pages
         id: deployment

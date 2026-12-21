@@ -1,4 +1,28 @@
-import { SITE_DATA } from "../data/profile.js?v=4";
+import { SITE_DATA } from "../data/profile.js";
+
+const BUILD_VERSION = "__BUILD_VERSION__";
+
+async function ensureFreshBuild() {
+  if (BUILD_VERSION.startsWith("__")) return;
+  try {
+    const res = await fetch(`./version.json?_=${Date.now()}`, {
+      cache: "no-store",
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (
+      data?.version &&
+      data.version !== BUILD_VERSION &&
+      sessionStorage.getItem("site_build_ver") !== data.version
+    ) {
+      sessionStorage.setItem("site_build_ver", data.version);
+      await fetch(window.location.href.split("#")[0], { cache: "reload" });
+      window.location.reload();
+    }
+  } catch {
+    // Ignore transient network errors
+  }
+}
 
 function escapeHtml(str) {
   return String(str ?? "")
@@ -114,6 +138,7 @@ function closeLightbox() {
 }
 
 function init() {
+  ensureFreshBuild();
   renderPublications();
   renderSidebar();
 
